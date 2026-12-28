@@ -1,0 +1,12 @@
+{
+  "name": "exp-05-nodejs-crud-routes",
+  "version": "1.0.0",
+  "description": "Experiment 5: GET, POST, PUT, DELETE routes using core Node.js http module.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Rohit Kumar Gupta",
+  "license": "ISC"
+}
