@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | Assignment 06 - Express &amp; fs</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header { border-bottom: 1px solid var(--border); background: rgba(15, 23, 42, 0.9); }
+    nav {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand { font-weight: 700; font-size: 1.05rem; color: var(--text); text-decoration: none; }
+    .brand span { color: var(--accent); }
+    .links { display: flex; gap: 0.5rem; }
+    .links a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    .links a:hover, .links a.active { color: var(--text); background: var(--accent-soft); }
+    .links a.active { color: var(--accent); font-weight: 600; }
+    main { max-width: 960px; width: 100%; margin: 0 auto; padding: 3rem 1.5rem; flex: 1; }
+    h1 { font-size: 2.1rem; margin-bottom: 0.75rem; }
+    .lead { color: var(--muted); max-width: 650px; margin-bottom: 2rem; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .panel h2 { font-size: 1.15rem; margin-bottom: 0.6rem; color: var(--accent); }
+    ul { padding-left: 1.2rem; color: var(--muted); }
+    li { margin-bottom: 0.4rem; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: rgba(15, 23, 42, 0.75);
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      color: var(--text);
+      font-size: 0.9em;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 1.25rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a class="brand" href="/">FSD<span>.Lab06</span></a>
+      <div class="links">
+        <a href="/">Home</a>
+        <a class="active" href="/about">About</a>
+        <a href="/contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <h1>About This Experiment</h1>
+    <p class="lead">
+      Built for B.Tech Semester III &mdash; Full Stack Development Workshop-I (Course Code: 25VA351).
+    </p>
+
+    <section class="panel">
+      <h2>Objective</h2>
+      <p>
+        Create a simple Express.js server that serves separate HTML files for routes such as
+        <code>/</code>, <code>/about</code>, and <code>/contact</code> using the Node.js
+        <code>fs</code> module.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2>How It Works</h2>
+      <ul>
+        <li><code>express()</code> defines route handlers for <code>/</code>, <code>/about</code>, and <code>/contact</code>.</li>
+        <li>A reusable helper <code>serveHtmlPage(res, fileName, statusCode)</code> resolves paths via <code>path.join()</code>.</li>
+        <li><code>fs.readFile()</code> reads the requested HTML file asynchronously as UTF-8 text.</li>
+        <li>Errors return HTTP <code>500</code> cleanly, and unknown paths return <code>pages/404.html</code> with HTTP <code>404</code>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    FSD Workshop-I (25VA351) &bull; B.Tech III Semester &bull; CSE-25
+  </footer>
+</body>
+</html>

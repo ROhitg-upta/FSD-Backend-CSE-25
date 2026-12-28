@@ -1,0 +1,16 @@
+{
+  "name": "assignment-06-express-fs-html-server",
+  "version": "1.0.0",
+  "description": "Experiment 6: Express.js server serving separate HTML files for /, /about, and /contact using the fs module.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "author": "Rohit Kumar Gupta",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

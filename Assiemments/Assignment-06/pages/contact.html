@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Assignment 06 - Express &amp; fs</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header { border-bottom: 1px solid var(--border); background: rgba(15, 23, 42, 0.9); }
+    nav {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand { font-weight: 700; font-size: 1.05rem; color: var(--text); text-decoration: none; }
+    .brand span { color: var(--accent); }
+    .links { display: flex; gap: 0.5rem; }
+    .links a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    .links a:hover, .links a.active { color: var(--text); background: var(--accent-soft); }
+    .links a.active { color: var(--accent); font-weight: 600; }
+    main { max-width: 960px; width: 100%; margin: 0 auto; padding: 3rem 1.5rem; flex: 1; }
+    h1 { font-size: 2.1rem; margin-bottom: 0.75rem; }
+    .lead { color: var(--muted); max-width: 600px; margin-bottom: 2rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.35rem;
+    }
+    .label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+    }
+    .value { font-size: 1rem; color: var(--text); word-break: break-word; }
+    .value a { color: var(--text); text-decoration: none; border-bottom: 1px dashed var(--accent); }
+    .value a:hover { color: var(--accent); }
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 1.25rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a class="brand" href="/">FSD<span>.Lab06</span></a>
+      <div class="links">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a class="active" href="/contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Contact Details</h1>
+    <p class="lead">
+      Reach out regarding the FSD Workshop-I assignments or repository updates.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="label">Student</div>
+        <div class="value">Rohit Kumar Gupta</div>
+      </div>
+      <div class="card">
+        <div class="label">Roll Number</div>
+        <div class="value">2503201000942</div>
+      </div>
+      <div class="card">
+        <div class="label">Section &amp; Course</div>
+        <div class="value">CSE-25 &bull; B.Tech Sem III (25VA351)</div>
+      </div>
+      <div class="card">
+        <div class="label">Email</div>
+        <div class="value"><a href="mailto:rohit.25b01010675@abes.ac.in">rohit.25b01010675@abes.ac.in</a></div>
+      </div>
+      <div class="card">
+        <div class="label">GitHub Repository</div>
+        <div class="value">
+          <a href="https://github.com/ROhitg-upta/FSD-Backend-CSE-25" target="_blank" rel="noopener noreferrer">
+            ROhitg-upta/FSD-Backend-CSE-25
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    FSD Workshop-I (25VA351) &bull; B.Tech III Semester &bull; CSE-25
+  </footer>
+</body>
+</html>
