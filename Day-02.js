@@ -1,69 +1,53 @@
-// //callback function 
+// Day 02 — Callbacks & Promises in JavaScript
 
-// function hello(n1,n2,cb){
-//     console.log("Hello World");
-    
-//     cb();
-// }
+// 1. Callback functions
+function sayHi() {
+  console.log('Callback 1: Hi from sayHi()');
+}
 
+function sayHello() {
+  console.log('Callback 2: Hello from sayHello()');
+}
 
+function executeWithCallback(n1, n2, cb) {
+  console.log(`Adding ${n1} + ${n2} = ${n1 + n2}`);
+  if (typeof cb === 'function') cb();
+}
 
-
-
-
-
-// let a=10;
-// let b=20;
-// console.log(hello(a,b,sayHi));
-// console.log(hello(a,b,sayHello));
-// console.log(hello(a,b,function(){
-//     console.log("callback is calling");
-// }));
-
-
-// function sayHi(){
-//     console.log("callback function");
-
-
-// }
-// sayHi();
-// function sayHello(){
-//     console.log("this is 2nd callback function");
-// }
-// sayHello();
-
-//Promise
-
-const promiseOne = new Promise((resolve, reject) => {
-   console.log("Successfull data passed.....");
-   resolve("resolve promises");
+executeWithCallback(10, 20, sayHi);
+executeWithCallback(5, 15, sayHello);
+executeWithCallback(2, 3, () => {
+  console.log('Callback 3: Anonymous callback executed');
 });
 
-promiseOne.then(result => {
-    console.log(result);
-}).catch(error => {
-    console.log(error);
+// 2. Resolved Promise example
+const promiseOne = new Promise((resolve) => {
+  console.log('\nPromise 1: Passing data...');
+  resolve('Promise 1 resolved successfully.');
 });
 
+promiseOne
+  .then((result) => console.log(result))
+  .catch((error) => console.error(error));
 
+// 3. Asynchronous Promise (fixed condition so true resolves and false rejects)
+function runAsyncTask(isSuccess) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      console.log('\nPromise 2: Asynchronous task finished');
+      if (isSuccess) {
+        resolve('Task succeeded with valid user data.');
+      } else {
+        reject(new Error('ERROR: undefined data received.'));
+      }
+    }, 300);
+  });
+}
 
-//day-03
-new Promise(function(resolve, reject) {
-setTimeout(function(){
-    let msg=true;
-    if(!msg){
-        reject("user : asynch task")
-    }else{
-        reject("ERROR : undefined data...");
-    }
-    console.log("asynchrounous task...");
-    
-},1000)
+runAsyncTask(true)
+  .then((result) => console.log('Resolved:', result))
+  .catch((error) => console.log('Rejected:', error.message));
 
-}).then(function(result) {
-    console.log("asynch task 2");
-
-
-}).catch(function(error) {
-    console.log(error); 
-});
+runAsyncTask(false)
+  .then((result) => console.log('Resolved:', result))
+  .catch((error) => console.log('Rejected:', error.message));

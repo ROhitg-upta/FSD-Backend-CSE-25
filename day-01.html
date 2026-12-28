@@ -1,12 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 01 — Async/Await Runner | FSD CSE-25</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      max-width: 720px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    h1 { font-size: 1.5rem; margin-bottom: 8px; }
+    p { color: #475569; margin-bottom: 16px; }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.9rem;
+    }
+  </style>
 </head>
 <body>
-    <!-- <script src="app.js">  </script> -->
-    <script src="Day-03.js">  </script>
+  <h1>Day 01 — JavaScript Async Runner</h1>
+  <p>Open DevTools Console (<code>F12</code>) to inspect logs from <code>app.js</code> and <code>Day-03.js</code> (serve via HTTP so <code>fetch('./studentdata.json')</code> succeeds).</p>
+  <pre id="output">Running script...</pre>
+  <script>
+    const out = document.getElementById('output');
+    const lines = [];
+    const origLog = console.log;
+    console.log = (...args) => {
+      origLog(...args);
+      lines.push(args.map((a) => (typeof a === 'object' ? JSON.stringify(a, null, 2) : String(a))).join(' '));
+      out.textContent = lines.join('\n');
+    };
+  </script>
+  <script src="app.js"></script>
 </body>
 </html>

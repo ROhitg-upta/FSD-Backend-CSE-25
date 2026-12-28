@@ -1,15 +1,16 @@
 {
   "name": "httpmodule",
   "version": "1.0.0",
-  "description": "",
+  "description": "Core Node.js HTTP module server practice scripts (Day-08 and Day-09).",
   "main": "Day-08.js",
   "scripts": {
     "start": "node Day-08.js",
-    "Day-09": "node Day-09.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "day-08": "node Day-08.js",
+    "day-09": "node Day-09.js",
+    "Day-09": "node Day-09.js"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": ["nodejs", "http", "backend", "fsd"],
+  "author": "Rohit Kumar Gupta <rohit.25b01010675@abes.ac.in>",
   "license": "ISC",
   "type": "module"
 }
