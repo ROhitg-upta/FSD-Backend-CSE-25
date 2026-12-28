@@ -1,0 +1,17 @@
+{
+  "name": "assignment-05-express-cors-static-files",
+  "version": "1.0.0",
+  "description": "Assignment 5: Express.js CORS-enabled static file server with file browser API and safe download endpoint.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "author": "Rohit Kumar Gupta",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.2.1"
+  }
+}

@@ -1,22 +1,17 @@
-# FSD Workshop-I (`25VA351`) — `Assiemments` Folder
+# FSD Workshop-I (`25VA351`) — Assignments Directory
 
 Repository: [ROhitg-upta/FSD-Backend-CSE-25](https://github.com/ROhitg-upta/FSD-Backend-CSE-25)  
 Course: B.Tech Semester III — CSE-25
 
-## Kept Here (Different from Syllabus Experiment List 1–5)
-These projects did **not** match the exact syllabus experiment topics 1–5, so they have been safely kept untouched here:
+## Completed & Enhanced Assignments (1–5)
 
-| Folder | Actual Content | Syllabus Exp It Differs From |
+| Folder | Description | Run Command |
 | --- | --- | --- |
-| [`Assignment-1`](./Assignment-1) | Raw `http` Student Record Management HTML form saving to `students.json` | Exp 1 (EventEmitter + DOM-like events + event loop) |
-| [`Assignment-02`](./Assignment-02) | Express REST API for 100 Products (`GET/POST/PUT/DELETE /products`) | Exp 2 (`fs` module file CRUD) — *note: matches Exp 5 concepts* |
-| [`Assignment-03`](./Assignment-03) | Express static portfolio website (`express.static("public")`) | Exp 3 (basic `http.createServer()` Hello World) |
-| [`Assiement-4`](./Assiement-4) | Campus Help Desk full-stack CRUD app (Express + `requests.json`) | Exp 4 (GraphQL API with `express-graphql`) |
-| [`Assiement-5`](./Assiement-5) | Basic Express CORS & static files server | Exp 5 (`GET/POST/PUT/DELETE` routes in Node.js) |
+| [`Assignment-1`](./Assignment-1) | Raw Node.js `http` + `fs` Student Record Manager (add, view, search, delete, JSON API, XSS protection) | `cd Assignment-1 && npm start` |
+| [`Assignment-02`](./Assignment-02) | 100 Products Express REST API (CRUD, `nextId` fix, partial PUT, validation, filtering, pagination) | `cd "Assignment-02/100 Products" && npm install && npm start` |
+| [`Assignment-03`](./Assignment-03) | Portfolio Express static server (absolute `public/` path, `PORT`, `/api/health`, `404`) | `cd Assignment-03/portfolio && npm install && npm start` |
+| [`Assiement-4`](./Assiement-4) | Campus Help Desk full-stack CRUD app (fixed `package.json`, static frontend hosting, status workflow, search/filters, stats, XSS fix) | `cd Assiement-4/campus-help-desk/backend && npm install && npm start` |
+| [`Assiement-5`](./Assiement-5) | Express CORS & Static File Server (valid `package.json`, sample `files/`, browser UI, `/api/files`, safe `/download/:filename`) | `cd Assiement-5 && npm install && npm start` |
 
-## Moved to [`../Experiment/`](../Experiment) (Exact Syllabus Matches)
-- **Exp 06** → [`../Experiment/Exp-06`](../Experiment/Exp-06)
-- **Exp 07** → [`../Experiment/Exp-07`](../Experiment/Exp-07)
-- **Exp 08** → [`../Experiment/Exp-08`](../Experiment/Exp-08)
-- **Exp 09** → [`../Experiment/Exp-09`](../Experiment/Exp-09)
-- **Exp 10** → [`../Experiment/Exp-10`](../Experiment/Exp-10)
+## Syllabus Experiments (1–10)
+All 10 official syllabus experiments (`Exp-01` through `Exp-10`) are located in [`../Experiment/`](../Experiment).

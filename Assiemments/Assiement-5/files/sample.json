@@ -1,0 +1,13 @@
+{
+  "course": "FSD Workshop-I",
+  "code": "25VA351",
+  "section": "CSE-25",
+  "student": "Rohit Kumar Gupta",
+  "rollNo": "2503201000942",
+  "features": [
+    "CORS enabled",
+    "Static file serving (/files)",
+    "File listing API (/api/files)",
+    "Safe download route (/download/:filename)"
+  ]
+}

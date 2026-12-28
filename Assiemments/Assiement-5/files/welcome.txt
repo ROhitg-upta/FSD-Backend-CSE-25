@@ -1,0 +1,3 @@
+Welcome to Assignment 5 — Express CORS & Static File Server!
+Course: FSD Workshop-I (25VA351) — B.Tech Semester III (CSE-25)
+Served via express.static() under /files/welcome.txt
