@@ -1,0 +1,20 @@
+{
+  "name": "student-management-api",
+  "version": "1.0.0",
+  "description": "Experiment 10: Clean, GitHub-ready Express.js + MongoDB Student Management REST API.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "check": "node --check src/server.js && node --check src/app.js && node --check src/config/db.js && node --check src/models/Student.js && node --check src/controllers/studentController.js && node --check src/routes/studentRoutes.js && node --check src/middleware/validateObjectId.js && node --check src/middleware/errorHandler.js"
+  },
+  "author": "Rohit Kumar Gupta",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.2.1",
+    "mongoose": "^8.10.0"
+  }
+}
