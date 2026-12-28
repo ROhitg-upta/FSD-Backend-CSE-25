@@ -1,0 +1,12 @@
+{
+  "name": "assignment-01-student-record-manager",
+  "version": "1.0.0",
+  "description": "Assignment 1: Raw Node.js HTTP Student Record Management app with JSON file storage, search, add, and delete.",
+  "type": "commonjs",
+  "main": "server.cjs",
+  "scripts": {
+    "start": "node server.cjs"
+  },
+  "author": "Rohit Kumar Gupta",
+  "license": "ISC"
+}
