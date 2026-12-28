@@ -1,0 +1,15 @@
+{
+  "name": "exp-01-events-and-event-loop",
+  "version": "1.0.0",
+  "description": "Experiment 1: Custom EventEmitter (greet/exit), DOM-like events, and Event Loop visualization.",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "part1": "node part1-custom-emitter.js",
+    "part2": "node part2-dom-events.js",
+    "part3": "node part3-event-loop.js"
+  },
+  "author": "Rohit Kumar Gupta",
+  "license": "ISC"
+}
