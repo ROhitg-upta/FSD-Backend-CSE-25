@@ -1,0 +1,19 @@
+{
+  "name": "assignment-09-express-mongodb-rest-api",
+  "version": "1.0.0",
+  "description": "Experiment 9: REST API for students using Express.js and MongoDB (Mongoose).",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "author": "Rohit Kumar Gupta",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.2.1",
+    "mongoose": "^8.10.0"
+  }
+}
