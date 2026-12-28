@@ -1,0 +1,16 @@
+{
+  "name": "assignment-07-mongodb-setup",
+  "version": "1.0.0",
+  "description": "Experiment 7: MongoDB setup and creation of studentDB database with students collection.",
+  "type": "module",
+  "main": "setup.js",
+  "scripts": {
+    "start": "node setup.js"
+  },
+  "author": "Rohit Kumar Gupta",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "mongodb": "^6.13.0"
+  }
+}
