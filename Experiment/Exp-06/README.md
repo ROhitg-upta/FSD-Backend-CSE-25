@@ -1,4 +1,4 @@
-# Assignment 06 — Express.js Server Serving HTML Files (`fs` Module)
+# Experiment 06 — Express.js Server Serving HTML Files (`fs` Module)
 
 **Course:** FSD Workshop-I (`25VA351`) — B.Tech Semester III (CSE-25)
 
@@ -10,7 +10,7 @@ Create a simple Express.js server that:
 
 ## Folder Structure
 ```text
-Assignment-06/
+Exp-06/
 ├── pages/
 │   ├── index.html      # Served on GET /
 │   ├── about.html      # Served on GET /about

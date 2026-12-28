@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "Assignment 09 - Student REST API",
+    "name": "Experiment 09 - Student REST API",
     "description": "Postman collection for testing Express + MongoDB Student CRUD API (Experiment 9).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },

@@ -1,4 +1,4 @@
-# Assignment 09 — Student REST API (Express.js + MongoDB)
+# Experiment 09 — Student REST API (Express.js + MongoDB)
 
 **Course:** FSD Workshop-I (`25VA351`) — B.Tech Semester III (CSE-25)
 
@@ -13,7 +13,7 @@ Create a REST API using Express.js and MongoDB (`studentDB.students`):
 
 ## Folder Structure
 ```text
-Assignment-09/
+Exp-09/
 ├── postman/
 │   └── Student-REST-API.postman_collection.json
 ├── src/

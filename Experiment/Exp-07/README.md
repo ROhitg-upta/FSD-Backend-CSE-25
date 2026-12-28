@@ -1,4 +1,4 @@
-# Assignment 07 — MongoDB Setup (`studentDB` & `students` Collection)
+# Experiment 07 — MongoDB Setup (`studentDB` & `students` Collection)
 
 **Course:** FSD Workshop-I (`25VA351`) — B.Tech Semester III (CSE-25)
 
@@ -7,7 +7,7 @@ Install MongoDB locally (or use MongoDB Atlas) and create a new database named *
 
 ## Folder Structure
 ```text
-Assignment-07/
+Exp-07/
 ├── .env.example          # Environment configuration template
 ├── .gitignore
 ├── mongosh-commands.js   # Direct MongoDB Shell (mongosh) commands
@@ -73,4 +73,4 @@ Database Verification:
 - Documents  : 0
 ```
 
-> **Note:** In MongoDB, `studentDB` only appears in `show dbs` once it contains at least one document (done in Assignment 08).
+> **Note:** In MongoDB, `studentDB` only appears in `show dbs` once it contains at least one document (done in Experiment 08).

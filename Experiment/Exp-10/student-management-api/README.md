@@ -1,4 +1,4 @@
-# Student Management API (Assignment 10 — GitHub-Ready Project)
+# Student Management API (Experiment 10 — GitHub-Ready Project)
 
 **Course:** FSD Workshop-I (`25VA351`) — B.Tech Semester III (CSE-25)
 
@@ -21,7 +21,7 @@ A clean, modular, GitHub-ready REST API built with **Express.js** and **MongoDB 
 
 ## Clean Folder Structure
 ```text
-Assignment-10/
+Exp-10/
 └── student-management-api/
     ├── docs/
     │   └── GIT_WORKFLOW.md

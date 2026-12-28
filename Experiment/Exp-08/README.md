@@ -1,4 +1,4 @@
-# Assignment 08 — MongoDB CRUD Operations (`studentDB.students`)
+# Experiment 08 — MongoDB CRUD Operations (`studentDB.students`)
 
 **Course:** FSD Workshop-I (`25VA351`) — B.Tech Semester III (CSE-25)
 
@@ -11,7 +11,7 @@ Perform the following operations on the `studentDB.students` collection:
 
 ## Folder Structure
 ```text
-Assignment-08/
+Exp-08/
 ├── data/
 │   └── students.json     # 5 sample student records
 ├── .env.example          # Environment configuration template

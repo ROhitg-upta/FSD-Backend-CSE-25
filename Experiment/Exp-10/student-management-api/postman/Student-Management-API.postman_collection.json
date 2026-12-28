@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "Assignment 10 - Student Management API",
+    "name": "Experiment 10 - Student Management API",
     "description": "Postman collection for the clean, GitHub-ready Express + MongoDB Student Management API.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
