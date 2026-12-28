@@ -1,14 +1,14 @@
 {
   "name": "100-products",
   "version": "1.0.0",
-  "description": "",
+  "description": "Assignment 2: Express REST API for 100 products with full CRUD, filtering, pagination, and validation.",
   "license": "ISC",
-  "author": "",
+  "author": "Rohit Kumar Gupta",
   "type": "module",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "node --watch index.js"
   },
   "dependencies": {
     "express": "^5.2.1"
