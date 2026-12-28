@@ -16,48 +16,58 @@
       --success: #10b981;
       --danger: #ef4444;
       --warning: #f59e0b;
+      --info: #3b82f6;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
       min-height: 100vh;
-      padding: 40px 20px;
+      padding: 36px 20px;
       color: var(--text);
     }
 
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-    }
+    .container { max-width: 960px; margin: 0 auto; }
 
     h1 {
       text-align: center;
       color: white;
-      font-size: 2.5rem;
-      margin-bottom: 30px;
-      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
-      animation: fadeInDown 0.6s ease;
+      font-size: 2.35rem;
+      margin-bottom: 24px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
     }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 14px;
+      padding: 16px 20px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+      text-align: center;
+    }
+
+    .stat-value { font-size: 1.75rem; font-weight: 800; color: var(--primary); }
+    .stat-label { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; margin-top: 2px; }
 
     .card {
       background: var(--card-bg);
       border-radius: 16px;
-      padding: 30px;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
-      margin-bottom: 30px;
-      animation: fadeInUp 0.6s ease;
+      padding: 28px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+      margin-bottom: 26px;
     }
 
     h2 {
-      font-size: 1.5rem;
-      margin-bottom: 20px;
+      font-size: 1.4rem;
+      margin-bottom: 18px;
       color: var(--primary);
       display: flex;
       align-items: center;
@@ -67,302 +77,175 @@
     h2::before {
       content: '';
       width: 4px;
-      height: 24px;
+      height: 22px;
       background: var(--primary);
       border-radius: 2px;
     }
 
-    form {
-      display: grid;
-      gap: 16px;
-    }
+    form { display: grid; gap: 15px; }
 
     .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 15px;
     }
 
-    @media (max-width: 600px) {
-      .form-row {
-        grid-template-columns: 1fr;
-      }
+    .form-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
     }
 
-    label {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-      display: block;
+    @media (max-width: 680px) {
+      .form-row, .form-row-3 { grid-template-columns: 1fr; }
     }
+
+    label { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 4px; display: block; font-weight: 600; }
 
     input, select, textarea {
       width: 100%;
-      padding: 12px 16px;
+      padding: 11px 14px;
       border: 2px solid var(--border);
       border-radius: 10px;
-      font-size: 1rem;
-      transition: all 0.3s ease;
+      font-size: 0.96rem;
       background: var(--bg);
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
     }
 
-    textarea {
-      resize: vertical;
-      min-height: 100px;
-    }
+    textarea { resize: vertical; min-height: 92px; }
 
     button {
-      padding: 12px 24px;
+      padding: 10px 20px;
       border: none;
       border-radius: 10px;
-      font-size: 1rem;
+      font-size: 0.94rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: opacity 0.15s, transform 0.15s;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
-    button:active {
-      transform: scale(0.98);
-    }
+    button:active { transform: scale(0.98); }
+    button:hover { opacity: 0.92; }
 
-    .btn-primary {
-      background: var(--primary);
-      color: white;
-    }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-edit { background: var(--warning); color: white; padding: 8px 14px; font-size: 0.88rem; }
+    .btn-delete { background: var(--danger); color: white; padding: 8px 14px; font-size: 0.88rem; }
+    .btn-cancel { background: var(--text-muted); color: white; margin-left: 8px; }
+    .btn-clear { background: #e5e7eb; color: var(--text); }
 
-    .btn-primary:hover {
-      background: var(--primary-hover);
-      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
-    }
-
-    .btn-edit {
-      background: var(--warning);
-      color: white;
-    }
-
-    .btn-edit:hover {
-      background: #d97706;
-    }
-
-    .btn-delete {
-      background: var(--danger);
-      color: white;
-    }
-
-    .btn-delete:hover {
-      background: #dc2626;
-    }
-
-    .btn-cancel {
-      background: var(--text-muted);
-      color: white;
-      margin-left: 8px;
-    }
-
-    .btn-cancel:hover {
-      background: #4b5563;
-    }
-
-    .requests-grid {
+    .filter-bar {
       display: grid;
-      gap: 16px;
+      grid-template-columns: 2fr 1fr 1fr 1fr auto;
+      gap: 10px;
+      margin-bottom: 18px;
     }
+
+    @media (max-width: 780px) {
+      .filter-bar { grid-template-columns: 1fr 1fr; }
+    }
+
+    .requests-grid { display: grid; gap: 14px; }
 
     .request-card {
       background: var(--card-bg);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 20px;
-      border-left: 4px solid var(--primary);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-      animation: slideIn 0.4s ease;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      padding: 18px 20px;
+      border-left: 5px solid var(--primary);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
     }
 
-    .request-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
-    }
-
-    .request-card.priority-High {
-      border-left-color: var(--danger);
-    }
-
-    .request-card.priority-Medium {
-      border-left-color: var(--warning);
-    }
-
-    .request-card.priority-Low {
-      border-left-color: var(--success);
-    }
+    .request-card.priority-High { border-left-color: var(--danger); }
+    .request-card.priority-Medium { border-left-color: var(--warning); }
+    .request-card.priority-Low { border-left-color: var(--success); }
 
     .request-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .request-title {
-      font-size: 1.2rem;
-      font-weight: 600;
-      color: var(--text);
-    }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+    .request-title { font-size: 1.12rem; font-weight: 700; color: var(--text); }
 
-    .request-badge {
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      font-weight: 600;
+    .badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
       text-transform: uppercase;
     }
 
-    .badge-High {
-      background: #fee2e2;
-      color: #dc2626;
-    }
+    .badge-High { background: #fee2e2; color: #dc2626; }
+    .badge-Medium { background: #fef3c7; color: #d97706; }
+    .badge-Low { background: #d1fae5; color: #059669; }
+    .badge-status-Open { background: #dbeafe; color: #1d4ed8; }
+    .badge-status-In-Progress { background: #fef3c7; color: #b45309; }
+    .badge-status-Resolved { background: #d1fae5; color: #047857; }
 
-    .badge-Medium {
-      background: #fef3c7;
-      color: #d97706;
-    }
+    .request-meta { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 8px; }
+    .request-description { font-size: 0.96rem; line-height: 1.55; color: var(--text); margin-bottom: 14px; }
 
-    .badge-Low {
-      background: #d1fae5;
-      color: #059669;
-    }
+    .request-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
-    .request-meta {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
-    .request-description {
-      font-size: 1rem;
-      line-height: 1.6;
-      color: var(--text);
-      margin-bottom: 16px;
-    }
-
-    .request-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 60px 20px;
-      color: var(--text-muted);
-    }
-
-    .empty-state svg {
-      width: 80px;
-      height: 80px;
-      margin-bottom: 16px;
-      opacity: 0.5;
-    }
-
-    .loading {
-      text-align: center;
-      padding: 40px;
-      color: var(--text-muted);
-    }
-
-    .spinner {
-      width: 40px;
-      height: 40px;
-      border: 4px solid var(--border);
-      border-top-color: var(--primary);
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
-      margin: 0 auto 16px;
-    }
+    .empty-state { text-align: center; padding: 42px 20px; color: var(--text-muted); }
 
     .toast {
       position: fixed;
-      bottom: 30px;
-      right: 30px;
+      bottom: 24px;
+      right: 24px;
       background: var(--text);
       color: white;
-      padding: 16px 24px;
+      padding: 13px 20px;
       border-radius: 10px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
       transform: translateY(100px);
       opacity: 0;
-      transition: all 0.4s ease;
+      transition: all 0.3s ease;
       z-index: 1000;
     }
-
-    .toast.show {
-      transform: translateY(0);
-      opacity: 1;
-    }
-
-    .toast.success {
-      background: var(--success);
-    }
-
-    .toast.error {
-      background: var(--danger);
-    }
-
-    @keyframes fadeInDown {
-      from {
-        opacity: 0;
-        transform: translateY(-30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes slideIn {
-      from {
-        opacity: 0;
-        transform: translateX(-30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
-    }
-
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.success { background: var(--success); }
+    .toast.error { background: var(--danger); }
   </style>
 </head>
 <body>
   <div class="container">
     <h1>🎓 Campus Help Desk</h1>
 
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value" id="statTotal">0</div>
+        <div class="stat-label">Total Requests</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statOpen">0</div>
+        <div class="stat-label">Open</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statHigh">0</div>
+        <div class="stat-label">High Priority</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statResolved">0</div>
+        <div class="stat-label">Resolved</div>
+      </div>
+    </div>
+
     <div class="card">
-      <h2>Submit Request</h2>
+      <h2 id="formHeading">Submit Request</h2>
       <form id="requestForm">
         <div class="form-row">
           <div>
@@ -374,7 +257,7 @@
             <input type="email" id="email" placeholder="your.email@college.edu" required />
           </div>
         </div>
-        <div class="form-row">
+        <div class="form-row-3">
           <div>
             <label for="category">Category</label>
             <select id="category" required>
@@ -396,6 +279,14 @@
               <option value="High">High</option>
             </select>
           </div>
+          <div>
+            <label for="status">Status</label>
+            <select id="status" required>
+              <option value="Open">Open</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+          </div>
         </div>
         <div>
           <label for="problemDescription">Problem Description</label>
@@ -403,7 +294,6 @@
         </div>
         <div>
           <button type="submit" class="btn-primary">
-            <span>📤</span>
             <span id="submitBtnText">Submit Request</span>
           </button>
           <button type="button" class="btn-cancel" id="cancelEdit" style="display: none;">
@@ -415,94 +305,164 @@
 
     <div class="card">
       <h2>All Requests</h2>
-      <div id="requestsList">
-        <div class="loading">
-          <div class="spinner"></div>
-          <p>Loading requests...</p>
-        </div>
+      <div class="filter-bar">
+        <input type="text" id="filterSearch" placeholder="Search name, email, or issue..." />
+        <select id="filterCategory">
+          <option value="">All Categories</option>
+          <option value="Academic">Academic</option>
+          <option value="Hostel">Hostel</option>
+          <option value="Transport">Transport</option>
+          <option value="Mess">Mess</option>
+          <option value="Infrastructure">Infrastructure</option>
+          <option value="Other">Other</option>
+        </select>
+        <select id="filterPriority">
+          <option value="">All Priorities</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+        <select id="filterStatus">
+          <option value="">All Statuses</option>
+          <option value="Open">Open</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Resolved">Resolved</option>
+        </select>
+        <button type="button" class="btn-clear" id="clearFilters">Clear</button>
       </div>
+      <div id="requestsList"></div>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
 
   <script>
-    const API_BASE = 'http://localhost:3000/api/requests';
+    const API_BASE = window.location.protocol === 'file:'
+      ? 'http://localhost:3000/api/requests'
+      : '/api/requests';
 
     const form = document.getElementById('requestForm');
+    const formHeading = document.getElementById('formHeading');
     const requestsList = document.getElementById('requestsList');
     const toast = document.getElementById('toast');
     const submitBtnText = document.getElementById('submitBtnText');
     const cancelEditBtn = document.getElementById('cancelEdit');
+    const filterSearch = document.getElementById('filterSearch');
+    const filterCategory = document.getElementById('filterCategory');
+    const filterPriority = document.getElementById('filterPriority');
+    const filterStatus = document.getElementById('filterStatus');
 
     let editingId = null;
 
-    // Toast notification
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function showToast(message, type = 'success') {
       toast.textContent = message;
       toast.className = `toast ${type} show`;
-      setTimeout(() => {
-        toast.classList.remove('show');
-      }, 3000);
+      setTimeout(() => toast.classList.remove('show'), 3000);
     }
 
-    // Load all requests
+    async function apiRequest(url, options = {}) {
+      const res = await fetch(url, options);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || `Request failed (${res.status})`);
+      }
+      return data;
+    }
+
+    function updateStats(allRequests) {
+      document.getElementById('statTotal').textContent = allRequests.length;
+      document.getElementById('statOpen').textContent = allRequests.filter((r) => (r.status || 'Open') === 'Open').length;
+      document.getElementById('statHigh').textContent = allRequests.filter((r) => r.priority === 'High').length;
+      document.getElementById('statResolved').textContent = allRequests.filter((r) => r.status === 'Resolved').length;
+    }
+
+    function buildFilterQuery() {
+      const params = new URLSearchParams();
+      if (filterSearch.value.trim()) params.set('search', filterSearch.value.trim());
+      if (filterCategory.value) params.set('category', filterCategory.value);
+      if (filterPriority.value) params.set('priority', filterPriority.value);
+      if (filterStatus.value) params.set('status', filterStatus.value);
+      const query = params.toString();
+      return query ? `?${query}` : '';
+    }
+
     async function loadRequests() {
       try {
-        const res = await fetch(API_BASE);
-        const requests = await res.json();
-        renderRequests(requests);
+        const [allRequests, filteredRequests] = await Promise.all([
+          apiRequest(API_BASE),
+          apiRequest(`${API_BASE}${buildFilterQuery()}`)
+        ]);
+        updateStats(allRequests);
+        renderRequests(filteredRequests);
       } catch (error) {
-        requestsList.innerHTML = `
-          <div class="empty-state">
-            <p>Failed to load requests. Make sure backend is running.</p>
-          </div>
-        `;
+        requestsList.innerHTML = `<div class="empty-state"><p>${escapeHtml(error.message || 'Failed to load requests. Make sure backend is running.')}</p></div>`;
         showToast('Failed to load requests', 'error');
       }
     }
 
-    // Render requests list
     function renderRequests(requests) {
       if (requests.length === 0) {
-        requestsList.innerHTML = `
-          <div class="empty-state">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-            </svg>
-            <p>No requests yet. Be the first to submit one!</p>
-          </div>
-        `;
+        requestsList.innerHTML = `<div class="empty-state"><p>No matching requests found.</p></div>`;
         return;
       }
 
       requestsList.innerHTML = '<div class="requests-grid"></div>';
       const grid = requestsList.querySelector('.requests-grid');
 
-      requests.slice().reverse().forEach(req => {
+      requests.slice().reverse().forEach((req) => {
+        const status = req.status || 'Open';
+        const statusClass = status.replace(/\s+/g, '-');
         const card = document.createElement('div');
-        card.className = `request-card priority-${req.priority}`;
+        card.className = `request-card priority-${escapeHtml(req.priority)}`;
         card.innerHTML = `
           <div class="request-header">
-            <div class="request-title">${req.studentName}</div>
-            <span class="request-badge badge-${req.priority}">${req.priority}</span>
+            <div class="request-title">${escapeHtml(req.studentName)}</div>
+            <div class="badges">
+              <span class="badge badge-${escapeHtml(req.priority)}">${escapeHtml(req.priority)}</span>
+              <span class="badge badge-status-${escapeHtml(statusClass)}">${escapeHtml(status)}</span>
+            </div>
           </div>
           <div class="request-meta">
-            <span>📧 ${req.email}</span> • 
-            <span>🏷️ ${req.category}</span> • 
-            <span>🆔 #${req.id}</span>
+            <span>📧 ${escapeHtml(req.email)}</span> •
+            <span>🏷️ ${escapeHtml(req.category)}</span> •
+            <span>🆔 #${escapeHtml(req.id)}</span>
           </div>
-          <div class="request-description">${req.problemDescription}</div>
+          <div class="request-description">${escapeHtml(req.problemDescription)}</div>
           <div class="request-actions">
-            <button class="btn-edit" onclick="editRequest(${req.id})">✏️ Edit</button>
-            <button class="btn-delete" onclick="deleteRequest(${req.id})">🗑️ Delete</button>
+            <button class="btn-edit" type="button" data-action="edit" data-id="${escapeHtml(req.id)}">✏️ Edit</button>
+            <button class="btn-delete" type="button" data-action="delete" data-id="${escapeHtml(req.id)}">🗑️ Delete</button>
           </div>
         `;
         grid.appendChild(card);
       });
     }
 
-    // Submit form (Create or Update)
+    requestsList.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const id = Number(btn.dataset.id);
+      if (btn.dataset.action === 'edit') editRequest(id);
+      if (btn.dataset.action === 'delete') deleteRequest(id);
+    });
+
+    function resetFormMode() {
+      editingId = null;
+      formHeading.textContent = 'Submit Request';
+      submitBtnText.textContent = 'Submit Request';
+      cancelEditBtn.style.display = 'none';
+      form.reset();
+      document.getElementById('status').value = 'Open';
+    }
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
@@ -510,81 +470,79 @@
         studentName: document.getElementById('studentName').value.trim(),
         email: document.getElementById('email').value.trim(),
         category: document.getElementById('category').value,
-        problemDescription: document.getElementById('problemDescription').value.trim(),
-        priority: document.getElementById('priority').value
+        priority: document.getElementById('priority').value,
+        status: document.getElementById('status').value,
+        problemDescription: document.getElementById('problemDescription').value.trim()
       };
 
       try {
         if (editingId) {
-          await fetch(`${API_BASE}/${editingId}`, {
+          await apiRequest(`${API_BASE}/${editingId}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
           });
-          editingId = null;
-          submitBtnText.textContent = 'Submit Request';
-          cancelEditBtn.style.display = 'none';
           showToast('Request updated successfully!', 'success');
         } else {
-          await fetch(API_BASE, {
+          await apiRequest(API_BASE, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
           });
           showToast('Request submitted successfully!', 'success');
         }
-
-        form.reset();
+        resetFormMode();
         loadRequests();
       } catch (error) {
-        showToast('Failed to save request', 'error');
+        showToast(error.message, 'error');
       }
     });
 
-    // Cancel edit
-    cancelEditBtn.addEventListener('click', () => {
-      editingId = null;
-      submitBtnText.textContent = 'Submit Request';
-      cancelEditBtn.style.display = 'none';
-      form.reset();
-    });
+    cancelEditBtn.addEventListener('click', resetFormMode);
 
-    // Edit request
     async function editRequest(id) {
       try {
-        const res = await fetch(`${API_BASE}/${id}`);
-        const req = await res.json();
-
+        const req = await apiRequest(`${API_BASE}/${id}`);
         document.getElementById('studentName').value = req.studentName;
         document.getElementById('email').value = req.email;
         document.getElementById('category').value = req.category;
-        document.getElementById('problemDescription').value = req.problemDescription;
         document.getElementById('priority').value = req.priority;
+        document.getElementById('status').value = req.status || 'Open';
+        document.getElementById('problemDescription').value = req.problemDescription;
 
         editingId = id;
+        formHeading.textContent = `Edit Request #${id}`;
         submitBtnText.textContent = 'Update Request';
         cancelEditBtn.style.display = 'inline-flex';
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        showToast('Editing request #' + id, 'success');
       } catch (error) {
-        showToast('Failed to load request', 'error');
+        showToast(error.message, 'error');
       }
     }
 
-    // Delete request
     async function deleteRequest(id) {
-      if (!confirm('Are you sure you want to delete request #' + id + '?')) return;
-      
+      if (!confirm(`Are you sure you want to delete request #${id}?`)) return;
       try {
-        await fetch(`${API_BASE}/${id}`, { method: 'DELETE' });
+        await apiRequest(`${API_BASE}/${id}`, { method: 'DELETE' });
         showToast('Request deleted successfully!', 'success');
         loadRequests();
       } catch (error) {
-        showToast('Failed to delete request', 'error');
+        showToast(error.message, 'error');
       }
     }
 
-    // Initial load
+    [filterSearch, filterCategory, filterPriority, filterStatus].forEach((el) => {
+      el.addEventListener(el === filterSearch ? 'input' : 'change', loadRequests);
+    });
+
+    document.getElementById('clearFilters').addEventListener('click', () => {
+      filterSearch.value = '';
+      filterCategory.value = '';
+      filterPriority.value = '';
+      filterStatus.value = '';
+      loadRequests();
+    });
+
     loadRequests();
   </script>
 </body>

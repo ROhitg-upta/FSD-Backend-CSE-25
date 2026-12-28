@@ -1,13 +1,17 @@
 {
-  "name": "backend",
+  "name": "campus-help-desk-backend",
   "version": "1.0.0",
+  "description": "Backend REST API and static frontend host for the Campus Help Desk CRUD application.",
   "type": "module",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "dev": "node --watch server.js"
   },
+  "author": "Rohit Kumar Gupta",
+  "license": "ISC",
   "dependencies": {
-    "cors": "^...",
-    "express": "^..."
+    "cors": "^2.8.5",
+    "express": "^5.2.1"
   }
 }
