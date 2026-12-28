@@ -1,0 +1,17 @@
+{
+  "name": "assignment-08-mongodb-crud",
+  "version": "1.0.0",
+  "description": "Experiment 8: CRUD operations on studentDB.students (insert 5, find age > 20, update with $set, delete one).",
+  "type": "module",
+  "main": "crud.js",
+  "scripts": {
+    "start": "node crud.js",
+    "reset-run": "node crud.js --reset"
+  },
+  "author": "Rohit Kumar Gupta",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "mongodb": "^6.13.0"
+  }
+}

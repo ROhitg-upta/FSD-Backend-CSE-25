@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Rohit Kumar Gupta",
+    "rollNo": "2503201000942",
+    "age": 20,
+    "course": "B.Tech",
+    "branch": "CSE",
+    "email": "rohit.25b01010675@abes.ac.in"
+  },
+  {
+    "name": "Aarav Sharma",
+    "rollNo": "2503201000901",
+    "age": 19,
+    "course": "B.Tech",
+    "branch": "CSE",
+    "email": "aarav.sharma@example.edu"
+  },
+  {
+    "name": "Priya Verma",
+    "rollNo": "2503201000914",
+    "age": 21,
+    "course": "B.Tech",
+    "branch": "CSE",
+    "email": "priya.verma@example.edu"
+  },
+  {
+    "name": "Kabir Singh",
+    "rollNo": "2503201000928",
+    "age": 22,
+    "course": "B.Tech",
+    "branch": "IT",
+    "email": "kabir.singh@example.edu"
+  },
+  {
+    "name": "Ananya Patel",
+    "rollNo": "2503201000935",
+    "age": 23,
+    "course": "B.Tech",
+    "branch": "CSE-DS",
+    "email": "ananya.patel@example.edu"
+  }
+]
